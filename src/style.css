@@ -1,0 +1,101 @@
+body {
+    background: #f6efeb;
+    color: #5e5551;
+    font-family: 'Poppins', sans-serif;
+}
+
+.card-romantico {
+
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #5e5551;
+}
+
+.divider {
+    position: relative;
+    margin: 30px 0;
+    border-top: 1px solid #e5cfc9;
+}
+
+.divider span {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f6efeb;
+    padding: 0 10px;
+    color: #d4a19a;
+    font-size: 1.2rem;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #6c6460;
+}
+
+.message strong {
+    color: #c98d85;
+    font-weight: 600;
+}
+
+.together {
+    margin-top: 30px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #6c6460;
+    line-height: 30px;
+}
+
+.counter-box {
+    background: #f0dcd3;
+    border-radius: 18px;
+    padding: 18px 10px;
+    text-align: center;
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.counter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #5e5551;
+    line-height: 1;
+}
+
+.counter-label {
+    font-size: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    color: #7a726e;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #8a817d;
+}
+
+@media (max-width: 576px) {
+    .subtitle {
+        font-size: 1.5rem;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+}
+
+.filter-color{
+    filter: invert(68%) sepia(11%) saturate(1183%) hue-rotate(319deg) brightness(88%) contrast(85%);
+}
