@@ -101,9 +101,32 @@ body {
 ========================== */
 
 .timeline-section {
+    position: relative;
     padding: 120px 0;
     background: #f6f0ee;
     overflow: hidden;
+}
+
+.timeline-section::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image: url('./img/flores.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+
+    background-size: contain;
+
+    opacity: .03;
+
+    pointer-events: none;
+
+    transform: rotate(0deg) scale(3);
+
+    filter: invert(68%) sepia(11%) saturate(1183%) hue-rotate(319deg) brightness(88%) contrast(85%);
 }
 
 .section-header {
