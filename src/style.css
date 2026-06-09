@@ -4,10 +4,6 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
-.card-romantico {
-
-}
-
 .subtitle {
     font-size: 20px;
     color: #5e5551;
@@ -86,6 +82,10 @@ body {
     color: #8a817d;
 }
 
+.filter-color {
+    filter: invert(68%) sepia(11%) saturate(1183%) hue-rotate(319deg) brightness(88%) contrast(85%);
+}
+
 @media (max-width: 576px) {
     .subtitle {
         font-size: 1.5rem;
@@ -94,8 +94,4 @@ body {
     .message {
         font-size: 1rem;
     }
-}
-
-.filter-color{
-    filter: invert(68%) sepia(11%) saturate(1183%) hue-rotate(319deg) brightness(88%) contrast(85%);
 }
