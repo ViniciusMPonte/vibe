@@ -1,8 +1,77 @@
+html {
+    scroll-padding-top: 80px;
+}
+
 body {
     background: #f6efeb;
     color: #5e5551;
     font-family: 'Poppins', sans-serif;
 }
+
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.site-nav {
+    background: rgba(246, 239, 235, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: box-shadow .3s;
+}
+
+.site-nav.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
+}
+
+.nav-brand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.7rem;
+    color: #c98d85 !important;
+    letter-spacing: .03em;
+}
+
+.navbar-nav .nav-link {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: #7a726e !important;
+    transition: color .2s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #c98d85 !important;
+}
+
+.nav-heart {
+    color: #d4a19a;
+}
+
+/* Hambúrguer customizado */
+.nav-toggler {
+    border: none;
+    background: none;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-toggler span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: #7a726e;
+    transition: .3s;
+}
+
+.nav-toggler[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggler[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggler[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ==========================
+   HERO
+========================== */
 
 .subtitle {
     font-size: 20px;
