@@ -304,10 +304,10 @@ body {
     position: absolute;
     width: 600px;
     height: 600px;
-    border-radius: 50%;
-    background: rgba(212, 161, 154, .12);
+    background: url('./img/bolha1.png') center / contain no-repeat;
     right: -250px;
     top: -150px;
+    transform: rotate(169deg);
 }
 
 .final-section::after {
@@ -315,8 +315,7 @@ body {
     position: absolute;
     width: 300px;
     height: 300px;
-    border-radius: 50%;
-    background: rgba(212, 161, 154, .08);
+    background: url('./img/bolha2.png') center / contain no-repeat;
     left: -120px;
     bottom: 0;
 }
@@ -336,10 +335,8 @@ body {
 }
 
 .final-title {
-    font-family: 'Playfair Display', serif;
     color: #5e5551;
-    font-size: clamp(3rem, 5vw, 5.5rem);
-    line-height: 1.05;
+    font-size: clamp(3rem, 4vw, 5.5rem);
     font-weight: 500;
     max-width: 650px;
     margin-bottom: 2rem;
