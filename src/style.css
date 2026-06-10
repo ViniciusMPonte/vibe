@@ -13,6 +13,10 @@ body {
    NAVBAR
 ========================== */
 
+.logo {
+    height: 40px;
+}
+
 .site-nav {
     background: rgba(246, 239, 235, 0.88);
     backdrop-filter: blur(14px);
