@@ -1,8 +1,14 @@
+/* ==========================
+   NAVBAR — scroll shadow
+========================== */
 window.addEventListener('scroll', () => {
     document.getElementById('site-nav')
         .classList.toggle('scrolled', window.scrollY > 10);
 });
 
+/* ==========================
+   NAVBAR — fechar no mobile ao clicar
+========================== */
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
         const navbarCollapse = document.getElementById('navbarContent');
@@ -11,6 +17,76 @@ document.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
+/* ==========================
+   HERO — float na imagem
+========================== */
+const heroImg = document.querySelector('.col-lg-7 .img-fluid');
+if (heroImg) heroImg.classList.add('hero-float');
+
+/* ==========================
+   REVEAL — fade-up genérico
+========================== */
+(function initReveal() {
+    // Elementos do hero que já animam por CSS não precisam de JS
+    // Aplicamos reveal nos elementos das seções abaixo
+
+    const revealTargets = [
+        // Cabeçalho da timeline
+        { selector: '.section-header .timeline-subtitle',   delay: 0   },
+        { selector: '.section-header .timeline-title',      delay: 100 },
+        { selector: '.section-header .title-divider',       delay: 180 },
+        { selector: '.section-header .timeline-description',delay: 260 },
+
+        // Final section
+        { selector: '.final-subtitle',  delay: 0   },
+        { selector: '.final-title',     delay: 120 },
+        { selector: '.final-divider',   delay: 220 },
+        { selector: '.final-text',      delay: 320 },
+        { selector: '.final-media',     delay: 80  },
+    ];
+
+    revealTargets.forEach(({ selector, delay }) => {
+        document.querySelectorAll(selector).forEach(el => {
+            el.classList.add('reveal');
+            el.style.transitionDelay = delay + 'ms';
+        });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            } else {
+                entry.target.classList.remove('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+
+/* ==========================
+   TIMELINE — cards entram da lateral
+========================== */
+(function initTimelineReveal() {
+    const items = document.querySelectorAll('.memory-item');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            } else {
+                entry.target.classList.remove('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    items.forEach(item => observer.observe(item));
+})();
+
+/* ==========================
+   COUNTER
+========================== */
 (function startCounter() {
     const startDate = new Date('2023-07-28T03:00:00Z');
     const counters = document.querySelectorAll('.counter-number');
@@ -34,6 +110,9 @@ document.querySelectorAll('.nav-link').forEach(link => {
     setInterval(update, 1000);
 })();
 
+/* ==========================
+   VÍDEO — mute/unmute
+========================== */
 (function initVideoMute() {
     const wrapper = document.querySelector('.final-media');
     const video   = wrapper?.querySelector('.final-video');
@@ -88,24 +167,24 @@ document.querySelectorAll('.nav-link').forEach(link => {
     hint.setAttribute('data-bs-placement', 'top');
     hint.setAttribute('title', 'Clique para ativar o som');
     hint.style.cssText = `
-    position: absolute;
-    bottom: 0px;
-    right: 0px;
-    background: rgba(0,0,0,.78);
-    color: #fff;
-    font-size: .72rem;
-    font-weight: 500;
-    letter-spacing: .04em;
-    padding: 4px 10px;
-    border-radius: 20px;
-    pointer-events: none;
-    font-family: inherit;
-    border: 1px solid rgba(255,255,255,.35);
-    box-shadow: 0 2px 8px rgba(0,0,0,.4);
-    text-shadow: 0 1px 2px rgba(0,0,0,.6);
-    z-index: 2;
-    transform: translate(-30%, -100%);
-`;
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+        background: rgba(0,0,0,.78);
+        color: #fff;
+        font-size: .72rem;
+        font-weight: 500;
+        letter-spacing: .04em;
+        padding: 4px 10px;
+        border-radius: 20px;
+        pointer-events: none;
+        font-family: inherit;
+        border: 1px solid rgba(255,255,255,.35);
+        box-shadow: 0 2px 8px rgba(0,0,0,.4);
+        text-shadow: 0 1px 2px rgba(0,0,0,.6);
+        z-index: 2;
+        transform: translate(-30%, -100%);
+    `;
     hint.textContent = 'clique para ouvir';
     wrapper.appendChild(hint);
 
