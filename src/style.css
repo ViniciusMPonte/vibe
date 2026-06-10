@@ -49,6 +49,8 @@ body {
 
 .nav-heart {
     color: #d4a19a;
+    font-size: 20px;
+    line-height: 0;
 }
 
 /* Hambúrguer customizado */
@@ -166,6 +168,7 @@ body {
 
     .message {
         font-size: 1rem;
+        text-align: center;
     }
 }
 
@@ -472,7 +475,7 @@ body {
 
 .final-divider {
     position: relative;
-    width: 220px;
+    max-width: 520px;
     margin: 35px 0;
     border-top: 1px solid #e5cfc9;
 }
@@ -554,6 +557,7 @@ body {
     }
 
     .final-divider {
+        width: 100%;
         margin: 35px auto;
     }
 
