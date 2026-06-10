@@ -3,6 +3,14 @@ window.addEventListener('scroll', () => {
         .classList.toggle('scrolled', window.scrollY > 10);
 });
 
+document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+        const navbarCollapse = document.getElementById('navbarContent');
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) bsCollapse.hide();
+    });
+});
+
 (function startCounter() {
     const startDate = new Date('2023-07-28T03:00:00Z');
     const counters = document.querySelectorAll('.counter-number');
