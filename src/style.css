@@ -709,3 +709,8 @@ body {
         transform: translateX(50%);
     }
 }
+
+.container .row {
+    position: relative;
+    z-index: 1;
+}
